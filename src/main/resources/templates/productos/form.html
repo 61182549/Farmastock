@@ -8,22 +8,22 @@
 <body>
     <aside th:replace="~{fragments/menu :: menu('productos')}"></aside>
     <main class="contenido">
-        <h1 th:text="${producto.idProducto == null} ? 'Nuevo producto' : 'Editar producto'">Producto</h1>
-        <p class="subtitulo">Completa los datos del producto farmacéutico</p>
+        <h1 th:text="${producto.idProducto == null} ? #{form.nuevo} : #{form.editar}">Producto</h1>
+        <p class="subtitulo" th:text="#{form.subtitulo}">Completa los datos del producto farmacéutico</p>
         <form th:action="@{/productos/guardar}" th:object="${producto}" method="post" class="formulario">
             <input type="hidden" th:field="*{idProducto}">
             <input type="hidden" th:field="*{estado}">
-            <label>Código</label>
+            <label th:text="#{col.codigo}">Código</label>
             <input type="text" th:field="*{codigo}" required>
-            <label>Nombre</label>
+            <label th:text="#{col.nombre}">Nombre</label>
             <input type="text" th:field="*{nombre}" required>
-            <label>Presentación</label>
+            <label th:text="#{col.presentacion}">Presentación</label>
             <input type="text" th:field="*{presentacion}">
-            <label>Precio unitario (S/)</label>
+            <label th:text="#{col.precio}">Precio unitario (S/)</label>
             <input type="number" step="0.01" min="0.01" th:field="*{precioUnitario}" required>
             <div class="acciones">
-                <button type="submit" class="btn">Guardar</button>
-                <a th:href="@{/productos}" class="btn-sec">Cancelar</a>
+                <button type="submit" class="btn" th:text="#{btn.guardar}">Guardar</button>
+                <a th:href="@{/productos}" class="btn-sec" th:text="#{btn.cancelar}">Cancelar</a>
             </div>
         </form>
     </main>

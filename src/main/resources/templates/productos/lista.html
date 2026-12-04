@@ -11,21 +11,21 @@
     <main class="contenido">
         <div class="barra">
             <div>
-                <h1>Productos</h1>
-                <p class="subtitulo">Administra los productos farmacéuticos</p>
+                <h1 th:text="#{productos.titulo}">Productos</h1>
+                <p class="subtitulo" th:text="#{productos.subtitulo}">Administra los productos farmacéuticos</p>
             </div>
-            <a th:href="@{/productos/nuevo}" class="btn">+ Nuevo producto</a>
+            <a th:href="@{/productos/nuevo}" class="btn" th:text="#{productos.nuevo}">+ Nuevo producto</a>
         </div>
 
         <table class="tabla">
             <thead>
                 <tr>
-                    <th>Código</th>
-                    <th>Nombre</th>
-                    <th>Presentación</th>
-                    <th>Precio (S/)</th>
-                    <th>Estado</th>
-                    <th>Acciones</th>
+                    <th th:text="#{col.codigo}">Código</th>
+                    <th th:text="#{col.nombre}">Nombre</th>
+                    <th th:text="#{col.presentacion}">Presentación</th>
+                    <th th:text="#{col.precio}">Precio (S/)</th>
+                    <th th:text="#{col.estado}">Estado</th>
+                    <th th:text="#{col.acciones}">Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,17 +35,29 @@
                     <td th:text="${p.presentacion}"></td>
                     <td th:text="${p.precioUnitario}"></td>
                     <td>
-                        <span class="estado" th:classappend="${p.estado == 'Inactivo'} ? 'inactivo'" th:text="${p.estado}"></span>
+                        <span class="estado" 
+                              th:classappend="${p.estado == 'Inactivo'} ? 'inactivo'" 
+                              th:text="${p.estado == 'Activo'} ? #{estado.activo} : #{estado.inactivo}">
+                        </span>
                     </td>
                     <td>
                         <div class="acciones-fila">
-                            <a th:href="@{/productos/{id}/editar(id=${p.idProducto})}" class="btn-sec">Editar</a>
+                            <a th:href="@{/productos/{id}/editar(id=${p.idProducto})}" 
+                               class="btn-sec" 
+                               th:text="#{btn.editar}">Editar</a>
+                            
                             <form th:action="@{/productos/{id}/estado(id=${p.idProducto})}" method="post">
-                                <button type="submit" class="btn-sec" th:text="${p.estado == 'Activo'} ? 'Desactivar' : 'Activar'"></button>
+                                <button type="submit" 
+                                        class="btn-sec" 
+                                        th:text="${p.estado == 'Activo'} ? #{btn.desactivar} : #{btn.activar}">
+                                </button>
                             </form>
+                            
                             <form th:action="@{/productos/{id}/eliminar(id=${p.idProducto})}" method="post"
                                   onsubmit="return confirm('¿Eliminar este producto?');">
-                                <button type="submit" class="btn-peligro">Eliminar</button>
+                                <button type="submit" 
+                                        class="btn-peligro" 
+                                        th:text="#{btn.eliminar}">Eliminar</button>
                             </form>
                         </div>
                     </td>
@@ -58,4 +70,3 @@
     </main>
 </body>
 </html>
-

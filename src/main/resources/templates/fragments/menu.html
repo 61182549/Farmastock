@@ -3,10 +3,16 @@
 <body>
 <aside class="sidebar" th:fragment="menu(activo)">
     <img th:src="@{/img/logo.png}" alt="FarmaStock" class="logo-img">
-    <a th:href="@{/inicio}" th:classappend="${activo == 'inicio'} ? 'activo'">Inicio</a>
-    <a th:href="@{/productos}" th:classappend="${activo == 'productos'} ? 'activo'">Productos</a>
-    <a th:href="@{/inventario}" th:classappend="${activo == 'inventario'} ? 'activo'">Inventario</a>
-    <a th:href="@{/farmacias}" th:classappend="${activo == 'farmacias'} ? 'activo'">Farmacias</a>
+	<a th:href="@{/}" th:text="#{menu.inicio}">Inicio</a>
+	<a th:href="@{/productos}" th:text="#{menu.productos}">Productos</a>
+	<a th:href="@{/inventario}" th:text="#{menu.inventario}">Inventario</a>
+	<a th:href="@{/farmacias}" th:text="#{menu.farmacias}">Farmacias</a>
+	
+    <select class="idioma" onchange="window.location.search='lang=' + this.value">
+	    <option value="es" th:selected="${#locale.language == 'es'}">Español</option>
+	    <option value="en" th:selected="${#locale.language == 'en'}">English</option>
+	    <option value="de" th:selected="${#locale.language == 'de'}">Deutsch</option>
+	</select>
 </aside>
 </body>
 </html>

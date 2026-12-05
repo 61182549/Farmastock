@@ -20,7 +20,7 @@ public class PanelController {
         this.loteRepository = loteRepository;
     }
 
-    @GetMapping("/inicio")
+    @GetMapping({"/", "/inicio"})
     public String inicio(Model model) {
         model.addAttribute("totalProductos", productoRepository.count());
         model.addAttribute("totalLotes", loteRepository.count());

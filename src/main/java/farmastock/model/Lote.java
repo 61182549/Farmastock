@@ -14,23 +14,23 @@ public class Lote {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idLote;
 
-    @NotNull(message = "Selecciona un producto")
+    @NotNull(message = "{inventario.error.producto}")
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_producto", nullable = false)
     private Producto producto;
 
-    @NotBlank(message = "Ingresa el código del lote")
-    @Size(max = 60, message = "El código admite hasta 60 caracteres")
+    @NotBlank(message = "{inventario.error.codigo}")
+    @Size(max = 60, message = "{inventario.error.codigoLongitud}")
     @Column(nullable = false, length = 60)
     private String codigo;
 
-    @NotNull(message = "Ingresa la fecha de vencimiento")
+    @NotNull(message = "{inventario.error.fecha}")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @Column(nullable = false)
     private LocalDate fechaVencimiento;
 
-    @NotNull(message = "Ingresa la cantidad")
-    @Min(value = 0, message = "La cantidad no puede ser negativa")
+    @NotNull(message = "{inventario.error.cantidad}")
+    @Min(value = 0, message = "{inventario.error.cantidadMinima}")
     @Column(nullable = false)
     private Integer cantidad;
 

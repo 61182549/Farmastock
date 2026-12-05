@@ -34,17 +34,17 @@ public class LoteService {
     @Transactional
     public Lote guardar(@Valid Lote lote) {
         if (lote.getIdLote() != null && !loteRepository.existsById(lote.getIdLote())) {
-            throw new IllegalArgumentException("El lote ya no existe");
+            throw new IllegalArgumentException("inventario.error.noExiste");
         }
         Long idProducto = lote.getProducto().getIdProducto();
         Producto producto = idProducto == null ? null : productoRepository.findById(idProducto).orElse(null);
         if (producto == null) {
-            throw new IllegalArgumentException("Selecciona un producto existente");
+            throw new IllegalArgumentException("inventario.error.productoExiste");
         }
         String codigo = lote.getCodigo().trim();
         loteRepository.findByProductoIdProductoAndCodigo(idProducto, codigo).ifPresent(existente -> {
             if (!Objects.equals(existente.getIdLote(), lote.getIdLote())) {
-                throw new IllegalArgumentException("Ya existe ese código de lote para el producto");
+                throw new IllegalArgumentException("inventario.error.duplicado");
             }
         });
         lote.setCodigo(codigo);

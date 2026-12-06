@@ -53,10 +53,10 @@ public class LoteController {
         try {
             loteService.guardar(lote);
         } catch (IllegalArgumentException ex) {
-            errores.reject("lote.invalido", ex.getMessage());
+            errores.reject(ex.getMessage());
             return formulario(model);
         } catch (DataIntegrityViolationException ex) {
-            errores.reject("lote.conflicto", "No se pudo guardar. Verifica el producto y que el código de lote no esté repetido.");
+            errores.reject("inventario.error.conflicto");
             return formulario(model);
         }
         return "redirect:/inventario";

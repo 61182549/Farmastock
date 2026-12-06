@@ -41,16 +41,16 @@ class InventarioIntegrationTests {
 
     @Test
     void crearListarEditarEliminarYRenderizar() throws Exception {
-        mvc.perform(get("/inventario")).andExpect(status().isOk())
+        mvc.perform(get("/inventario").param("lang", "es")).andExpect(status().isOk())
             .andExpect(content().string(org.hamcrest.Matchers.containsString("No hay lotes registrados")));
         guardar("LOTE-001", "40", "2027-12-31", producto.getIdProducto().toString())
             .andExpect(redirectedUrl("/inventario"));
         Lote lote = lotes.findAll().getFirst();
         assertThat(lote.getProducto().getIdProducto()).isEqualTo(producto.getIdProducto());
-        String lista = mvc.perform(get("/inventario")).andExpect(status().isOk())
+        String lista = mvc.perform(get("/inventario").param("lang", "es")).andExpect(status().isOk())
             .andExpect(content().string(org.hamcrest.Matchers.containsString("LOTE-001")))
             .andReturn().getResponse().getContentAsString();
-        String form = mvc.perform(get("/inventario/{id}/editar", lote.getIdLote())).andExpect(status().isOk())
+        String form = mvc.perform(get("/inventario/{id}/editar", lote.getIdLote()).param("lang", "es")).andExpect(status().isOk())
             .andExpect(content().string(org.hamcrest.Matchers.containsString("2027-12-31")))
             .andReturn().getResponse().getContentAsString();
         Files.createDirectories(Path.of("target/evidencia"));
@@ -95,7 +95,7 @@ class InventarioIntegrationTests {
     void conservaVencidosYOrdenaPorVencimiento() throws Exception {
         guardar("FUTURO", "3", LocalDate.now().plusDays(30).toString(), producto.getIdProducto().toString());
         guardar("VENCIDO", "2", LocalDate.now().minusDays(1).toString(), producto.getIdProducto().toString());
-        String html = mvc.perform(get("/inventario")).andExpect(status().isOk())
+        String html = mvc.perform(get("/inventario").param("lang", "es")).andExpect(status().isOk())
             .andExpect(content().string(org.hamcrest.Matchers.containsString("Vencido")))
             .andReturn().getResponse().getContentAsString();
         assertThat(html.indexOf("VENCIDO")).isLessThan(html.indexOf("FUTURO"));
@@ -109,7 +109,7 @@ class InventarioIntegrationTests {
             .param("cantidad", "1").param("fechaVencimiento", "2027-12-31"))
             .andExpect(status().isOk()).andExpect(model().attributeHasErrors("lote"));
         productos.deleteAll();
-        mvc.perform(get("/inventario/nuevo")).andExpect(status().isOk())
+        mvc.perform(get("/inventario/nuevo").param("lang", "es")).andExpect(status().isOk())
             .andExpect(content().string(org.hamcrest.Matchers.containsString("registra un producto")));
     }
 

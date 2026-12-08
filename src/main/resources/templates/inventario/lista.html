@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{inventario.titulo} + ' - FarmaStock'">Inventario y lotes - FarmaStock</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <aside th:replace="~{fragments/menu :: menu('inventario')}"></aside>
+    <main class="contenido">
+        <div class="barra">
+            <div>
+                <h1 th:text="#{inventario.titulo}">Inventario y lotes</h1>
+                <p class="subtitulo" th:text="#{inventario.subtitulo}">Existencias por producto, ordenadas por vencimiento</p>
+            </div>
+            <a th:href="@{/inventario/nuevo}" class="btn" th:text="#{inventario.nuevo}">+ Nuevo lote</a>
+        </div>
+        <table class="tabla">
+            <thead><tr><th th:text="#{inventario.producto}">Producto</th><th th:text="#{inventario.lote}">Lote</th><th th:text="#{inventario.vencimiento}">Vencimiento</th><th th:text="#{inventario.cantidad}">Cantidad</th><th th:text="#{inventario.estado}">Estado</th><th th:text="#{inventario.acciones}">Acciones</th></tr></thead>
+            <tbody>
+                <tr th:each="l : ${lotes}">
+                    <td th:text="${l.producto.codigo + ' - ' + l.producto.nombre}"></td>
+                    <td th:text="${l.codigo}"></td>
+                    <td th:text="${#temporals.format(l.fechaVencimiento, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${l.cantidad}"></td>
+                    <td><span class="estado" th:classappend="${l.vencido} ? 'inactivo'" th:text="${l.vencido} ? #{inventario.vencido} : #{inventario.vigente}"></span></td>
+                    <td>
+                        <div class="acciones-fila">
+                            <a th:href="@{/inventario/{id}/editar(id=${l.idLote})}" class="btn-sec" th:text="#{inventario.editar}">Editar</a>
+                            <form th:action="@{/inventario/{id}/eliminar(id=${l.idLote})}" method="post" th:attr="data-confirmar=#{inventario.confirmarEliminar}" onsubmit="return confirm(this.dataset.confirmar);">
+                                <button type="submit" class="btn-peligro" th:text="#{inventario.eliminar}">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(lotes)}"><td colspan="6" th:text="#{inventario.vacio}">No hay lotes registrados</td></tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

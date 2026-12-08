@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{inventario.tituloFormulario} + ' - FarmaStock'">Lote - FarmaStock</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <aside th:replace="~{fragments/menu :: menu('inventario')}"></aside>
+    <main class="contenido">
+        <h1 th:text="${lote.idLote == null} ? #{inventario.nuevoTitulo} : #{inventario.editarTitulo}">Lote</h1>
+        <p class="subtitulo" th:text="#{inventario.formularioSubtitulo}">Registra la cantidad disponible y el vencimiento del lote</p>
+        <p th:if="${#lists.isEmpty(productos)}"><span th:text="#{inventario.sinProductosAntes}">Primero</span> <a th:href="@{/productos/nuevo}" th:text="#{inventario.registrarProducto}">registra un producto</a> <span th:text="#{inventario.sinProductosDespues}">para asociar el lote.</span></p>
+        <form th:action="@{/inventario/guardar}" th:object="${lote}" method="post" class="formulario">
+            <input type="hidden" th:field="*{idLote}">
+            <div role="alert" th:if="${#fields.hasAnyErrors()}">
+                <p th:each="error : ${#fields.allErrors()}" th:text="${error}"></p>
+            </div>
+            <label for="producto" th:text="#{inventario.producto}">Producto</label>
+            <select id="producto" th:field="*{producto.idProducto}" required>
+                <option value="" th:text="#{inventario.seleccionarProducto}">Selecciona un producto</option>
+                <option th:each="p : ${productos}" th:value="${p.idProducto}" th:text="${p.codigo + ' - ' + p.nombre}"></option>
+            </select>
+            <label for="codigo" th:text="#{inventario.codigo}">Código del lote</label>
+            <input type="text" id="codigo" th:field="*{codigo}" maxlength="60" required>
+            <label for="fechaVencimiento" th:text="#{inventario.fecha}">Fecha de vencimiento</label>
+            <input type="date" id="fechaVencimiento" th:field="*{fechaVencimiento}" required>
+            <label for="cantidad" th:text="#{inventario.cantidadDisponible}">Cantidad disponible</label>
+            <input type="number" id="cantidad" th:field="*{cantidad}" min="0" max="2147483647" step="1" required>
+            <div class="acciones">
+                <button type="submit" class="btn" th:disabled="${#lists.isEmpty(productos)}" th:text="#{inventario.guardar}">Guardar</button>
+                <a th:href="@{/inventario}" class="btn-sec" th:text="#{inventario.cancelar}">Cancelar</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

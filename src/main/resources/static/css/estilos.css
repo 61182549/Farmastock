@@ -36,3 +36,12 @@ body { font-family: "Segoe UI", Arial, sans-serif; background: #F4F5FA; color: #
 .btn-peligro { background: #FEE2E2; color: #991B1B; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
 .btn-peligro:hover { background: #FECACA; }
 
+.idioma {
+    margin-top: auto;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #EDE9FE;
+    color: #4C2DA3;
+    font-weight: 600;
+}

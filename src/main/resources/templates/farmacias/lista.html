@@ -1,11 +1,13 @@
 
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>Farmacias - FarmaStock</title>
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
+
 <body>
 
     <aside th:replace="~{fragments/menu :: menu('farmacias')}"></aside>
@@ -13,31 +15,43 @@
     <main class="contenido">
 
         <div class="barra">
+
             <div>
-                <h1>Farmacias</h1>
-                <p class="subtitulo">Administra las farmacias registradas</p>
+                <h1 th:text="#{farmacias.titulo}">
+                    Farmacias
+                </h1>
+
+                <p class="subtitulo" th:text="#{farmacias.subtitulo}">
+                    Administra las farmacias registradas
+                </p>
             </div>
 
-            <a th:href="@{/farmacias/nueva}" class="btn">
+            <a th:href="@{/farmacias/nueva}"
+               class="btn"
+               th:text="#{farmacias.nueva}">
                 + Nueva farmacia
             </a>
+
         </div>
 
         <table class="tabla">
+
             <thead>
                 <tr>
-                    <th>RUC</th>
-                    <th>Nombre comercial</th>
-                    <th>Contacto</th>
-                    <th>Teléfono</th>
-                    <th>Dirección</th>
-                    <th>Estado</th>
-                    <th>Acciones</th>
+                    <th th:text="#{farmacias.ruc}">RUC</th>
+                    <th th:text="#{farmacias.nombre}">Nombre comercial</th>
+                    <th th:text="#{farmacias.contacto}">Contacto</th>
+                    <th th:text="#{farmacias.telefono}">Teléfono</th>
+                    <th th:text="#{farmacias.direccion}">Dirección</th>
+                    <th th:text="#{farmacias.estado}">Estado</th>
+                    <th th:text="#{farmacias.acciones}">Acciones</th>
                 </tr>
             </thead>
 
             <tbody>
+
                 <tr th:each="f : ${farmacias}">
+
                     <td th:text="${f.ruc}"></td>
                     <td th:text="${f.nombreComercial}"></td>
                     <td th:text="${f.contacto}"></td>
@@ -45,32 +59,44 @@
                     <td th:text="${f.direccion}"></td>
 
                     <td>
-                        <span th:text="${f.estado}"
-                              th:class="${f.estado == 'Activo'} ? 'estado activo' : 'estado inactivo'">
+                        <span
+                            th:text="${f.estado == 'Activo'} ? #{farmacias.activo} : #{farmacias.inactivo}"
+                            th:class="${f.estado == 'Activo'} ? 'estado activo' : 'estado inactivo'">
                         </span>
                     </td>
 
                     <td>
+
                         <a th:href="@{/farmacias/{id}/editar(id=${f.idFarmacia})}"
-                           class="btn-sec">Editar</a>
+                           class="btn-sec"
+                           th:text="#{farmacias.editarBtn}">
+                            Editar
+                        </a>
 
                         <a th:href="@{/farmacias/{id}/estado(id=${f.idFarmacia})}"
                            class="btn-sec"
-                           th:text="${f.estado == 'Activo'} ? 'Desactivar' : 'Activar'">
+                           th:text="${f.estado == 'Activo'} ? #{farmacias.desactivar} : #{farmacias.activar}">
                         </a>
 
                         <a th:href="@{/farmacias/{id}/eliminar(id=${f.idFarmacia})}"
                            class="btn-sec"
-                           onclick="return confirm('¿Seguro que deseas eliminar esta farmacia?')">
-                           Eliminar
+                           th:text="#{farmacias.eliminar}"
+                           th:onclick="|return confirm('#{farmacias.confirmarEliminar}')|">
+                            Eliminar
                         </a>
+
                     </td>
+
                 </tr>
 
                 <tr th:if="${#lists.isEmpty(farmacias)}">
-                    <td colspan="7">No hay farmacias registradas.</td>
+                    <td colspan="7" th:text="#{farmacias.sinRegistros}">
+                        No hay farmacias registradas.
+                    </td>
                 </tr>
+
             </tbody>
+
         </table>
 
     </main>
